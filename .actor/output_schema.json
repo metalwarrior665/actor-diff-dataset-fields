@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Diff Dataset Fields output",
+    "description": "The Actor matches items of the old and new dataset by `fieldToMapBy`, compares the `fieldsToDiff` fields and outputs one result per matched key, filtered by `outputTypes`. The work is done by metamorphing into the `lukaskrivka/dedup-datasets` Actor, which writes the results to this run's default dataset, or to the dataset given by ID or name in `outputDatasetId` (created if missing), in which case the default dataset stays empty.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Diff results",
+            "description": "One item per value of `fieldToMapBy` found in either dataset (items without that field are skipped), limited to the types in `outputTypes`. Fields: `type` (`new` = only in the new dataset, `removed` = only in the old dataset, `updated` = in both and at least one of `fieldsToDiff` differs, `unchanged` = in both with all `fieldsToDiff` equal); `oldItem` (the matched item from the old dataset, absent for `new`); `newItem` (the matched item from the new dataset, absent for `removed`); `diff` (only for `updated`: an object keyed by each changed field, whose value is a fast-diff list of `[op, text]` pairs, where op is 1 = inserted, -1 = deleted, 0 = unchanged; values are compared as strings). With `onlyLoadStoreDiffedFields` = true, `oldItem` and `newItem` contain only `fieldToMapBy` and the `fieldsToDiff` fields.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
